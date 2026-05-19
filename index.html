@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEK ID GOOGLE</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Audiowide',cursive;
+    min-height:100vh;
+    background:linear-gradient(135deg,#111827,#000000,#1e293b);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:white;
+}
+
+.bg{
+    position:absolute;
+    width:700px;
+    height:700px;
+    background:radial-gradient(circle,#2563eb55,transparent 70%);
+    filter:blur(50px);
+    animation:move 8s infinite alternate;
+}
+
+@keyframes move{
+    from{
+        transform:translate(-100px,-50px);
+    }
+    to{
+        transform:translate(100px,50px);
+    }
+}
+
+.card{
+    position:relative;
+    width:90%;
+    max-width:420px;
+    padding:35px;
+    border-radius:30px;
+    background:rgba(15,23,42,0.9);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(12px);
+    box-shadow:
+        0 10px 40px rgba(0,0,0,0.6),
+        inset 0 0 20px rgba(255,255,255,0.03);
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    margin:auto;
+    border-radius:50%;
+    background:linear-gradient(45deg,#3b82f6,#06b6d4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:35px;
+    box-shadow:0 0 30px #3b82f688;
+}
+
+h1{
+    text-align:center;
+    margin-top:20px;
+    font-size:28px;
+    letter-spacing:2px;
+}
+
+.desc{
+    text-align:center;
+    margin-top:10px;
+    color:#94a3b8;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.inputBox{
+    margin-top:30px;
+}
+
+label{
+    display:block;
+    margin-bottom:10px;
+    color:#cbd5e1;
+    font-size:13px;
+}
+
+input{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:18px;
+    background:#0f172a;
+    color:white;
+    font-size:14px;
+    outline:none;
+    border:1px solid #334155;
+    transition:0.3s;
+}
+
+input:focus{
+    border:1px solid #3b82f6;
+    box-shadow:0 0 20px #3b82f655;
+}
+
+button{
+    width:100%;
+    padding:16px;
+    margin-top:25px;
+    border:none;
+    border-radius:18px;
+    background:linear-gradient(45deg,#3b82f6,#06b6d4);
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+    font-family:'Audiowide',cursive;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 30px #3b82f655;
+}
+
+.status{
+    margin-top:25px;
+    padding:18px;
+    border-radius:20px;
+    background:#020617;
+    border:1px solid #1e293b;
+    min-height:130px;
+    overflow:auto;
+}
+
+.line{
+    margin-bottom:10px;
+    color:#38bdf8;
+    font-size:13px;
+}
+
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.popupBox{
+    width:90%;
+    max-width:380px;
+    background:#0f172a;
+    border-radius:25px;
+    padding:30px;
+    text-align:center;
+    border:1px solid #334155;
+    animation:pop 0.3s ease;
+}
+
+@keyframes pop{
+    from{
+        transform:scale(0.8);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.popupBox h2{
+    color:#60a5fa;
+    margin-bottom:15px;
+}
+
+.popupBox p{
+    color:#cbd5e1;
+    line-height:1.7;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div class="card">
+
+    <div class="logo">G</div>
+
+    <h1>CEK ID GOOGLE</h1>
+
+    <div class="desc">
+        Sistem validasi perangkat digital
+        untuk pengecekan identitas akun.
+    </div>
+
+    <div class="inputBox">
+        <label>MASUKKAN MEREK HP</label>
+        <input type="text" id="hp" placeholder="Contoh : Samsung / Xiaomi">
+    </div>
+
+    <button onclick="cekID()">VALIDASI DEVICE</button>
+
+    <div class="status" id="terminal"></div>
+
+</div>
+
+<div class="popup" id="popup">
+    <div class="popupBox">
+        <h2>AKSES DITUNDA</h2>
+
+        <p>
+            Maaf, untuk menggunakan fitur ini
+            anda harus menunggu 24 jam
+            setelah pembelian.
+            <br><br>
+            Sistem keamanan sedang aktif.
+        </p>
+
+        <button onclick="tutupPopup()">TUTUP</button>
+    </div>
+</div>
+
+<script>
+function addLine(text){
+
+    let terminal = document.getElementById('terminal');
+
+    let line = document.createElement('div');
+    line.className = 'line';
+    line.innerHTML = '▸ ' + text;
+
+    terminal.appendChild(line);
+
+    terminal.scrollTop = terminal.scrollHeight;
+}
+
+async function cekID(){
+
+    let hp = document.getElementById('hp').value;
+
+    let terminal = document.getElementById('terminal');
+    terminal.innerHTML = '';
+
+    let proses = [
+        'Memulai validasi perangkat...',
+        'Mendeteksi device : ' + hp,
+        'Mengecek sinkronisasi akun...',
+        'Menghubungkan ke database...',
+        'Memproses permintaan akses...'
+    ];
+
+    for(let i=0;i<proses.length;i++){
+
+        addLine(proses[i]);
+
+        await new Promise(resolve => setTimeout(resolve,800));
+    }
+
+    document.getElementById('popup').style.display = 'flex';
+}
+
+function tutupPopup(){
+    document.getElementById('popup').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
